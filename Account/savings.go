@@ -2,8 +2,8 @@ package Account
 
 import "fmt"
 
-type Savings struct{
-     Balance int
+type Savings struct {
+	Balance int
 }
 
 func NewSavings(initialDeposit int) IAccount {
@@ -12,19 +12,19 @@ func NewSavings(initialDeposit int) IAccount {
 	}
 }
 
-func (s *Savings) DepositMoney(m int) error{
+func (s *Savings) DepositMoney(m int) error {
 	s.Balance += m
 	fmt.Printf("Money Deposited successfully\n")
 	return nil
 
 }
-func (s *Savings) WithdrawMoney(m int) error{
-	 if s.Balance < m{
+func (s *Savings) WithdrawMoney(m int) error {
+	if s.Balance < m {
 		return fmt.Errorf("Insufficient Balance in Savings Account")
-	 }
-	 s.Balance -= m
-    return nil
+	}
+	s.Balance -= m
+	return nil
 }
-func (s *Savings) DisplayBalance() int{
+func (s *Savings) DisplayBalance() int {
 	return s.Balance
 }
